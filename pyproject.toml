@@ -6,6 +6,7 @@ readme = "README.md"
 requires-python = ">=3.12,<3.13"
 license = "MIT"
 dependencies = [
+    "bm25s>=0.3.17,<0.4",
     "chromadb>=1.5.9,<2",
     "fastembed>=0.10,<0.11",
     "langchain-aws>=1.10.4,<2",
@@ -14,10 +15,12 @@ dependencies = [
     "langchain-text-splitters>=1.2,<2",
     "pydantic-settings>=2.16,<3",
     "pypdf>=7.4.2,<8",
+    "pystemmer>=3,<4",
 ]
 
 [project.scripts]
 rag-ingest = "rag_assistant.ingestion.cli:main"
+rag-search = "rag_assistant.retrieval.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=9.2,<10", "ruff>=0.17.8,<0.18"]
@@ -31,6 +34,7 @@ packages = ["src/rag_assistant"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100

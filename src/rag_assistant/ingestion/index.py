@@ -30,7 +30,8 @@ class SyncReport:
 
 def open_store(settings: Settings, embeddings: Embeddings) -> Chroma:
     client = chromadb.PersistentClient(
-        path=str(settings.chroma_dir),
+        # Chroma reuses connections by path text, so ".chroma" could open another folder's index.
+        path=str(settings.chroma_dir.resolve()),
         settings=chromadb.Settings(anonymized_telemetry=False),
     )
     return Chroma(
