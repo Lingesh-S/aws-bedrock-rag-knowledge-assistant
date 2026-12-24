@@ -21,9 +21,18 @@ class Settings(BaseSettings):
     bedrock_embedding_model: str = "amazon.titan-embed-text-v2:0"
     local_embedding_model: str = "BAAI/bge-small-en-v1.5"
 
+    # The "in." profile keeps requests inside India.
+    bedrock_chat_model: str = "in.anthropic.claude-haiku-5-5"
+    bedrock_effort: Literal["low", "medium", "high"] = "low"
+    local_chat_model: str = "qwen3.5:4b"
+
     # Reranking always runs locally: Bedrock's rerank models are not offered in Mumbai.
     reranker_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
     candidates: int = Field(default=20, gt=0, description="Chunks passed to the reranker")
+
+    top_k: int = Field(default=5, gt=0, description="Chunks shown to the chat model")
+    # Below this reranker score a chunk is clearly unrelated and the chat model is not called.
+    min_score: float = -8.0
 
     chunk_size: int = Field(default=1200, gt=0, description="Largest chunk, in characters")
     chunk_overlap: int = Field(default=150, ge=0)
@@ -42,6 +51,10 @@ class Settings(BaseSettings):
         if self.provider == "bedrock":
             return self.bedrock_embedding_model
         return self.local_embedding_model
+
+    @property
+    def chat_model(self) -> str:
+        return self.bedrock_chat_model if self.provider == "bedrock" else self.local_chat_model
 
     @property
     def collection_name(self) -> str:

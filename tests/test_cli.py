@@ -45,3 +45,60 @@ def test_search_on_an_empty_index_is_a_clear_error(monkeypatch, capsys):
 
     assert search_cli.main(["anything"]) == 2
     assert "rag-ingest" in capsys.readouterr().err
+
+
+def ask_with(monkeypatch, answer=None, error=None):
+    from types import SimpleNamespace
+
+    from rag_assistant.generation import cli as ask_cli
+
+    def ask(question):
+        if error:
+            raise error
+        return answer
+
+    monkeypatch.setattr(ask_cli, "open_answerer", lambda settings: SimpleNamespace(ask=ask))
+    return ask_cli.main(["a question"])
+
+
+def test_ask_prints_the_answer_and_its_sources(monkeypatch, capsys):
+    from rag_assistant.generation.answerer import Answer, Citation
+
+    citation = Citation(1, "guide.pdf", "Guide", 4, None, "the quoted words")
+    answer = Answer("a question", True, "It is so. [1]", [citation], 0, 1000, 100)
+    assert ask_with(monkeypatch, answer) == 0
+    out = capsys.readouterr().out
+    assert "It is so. [1]" in out
+    assert "[1] guide.pdf, page 4" in out
+    assert "the quoted words" in out
+
+
+def test_ask_explains_when_the_model_is_unreachable(monkeypatch, capsys):
+    assert ask_with(monkeypatch, error=ConnectionError("refused")) == 2
+    assert "Ollama" in capsys.readouterr().err
+
+
+def test_ask_explains_missing_aws_credentials(monkeypatch, capsys):
+    from botocore.exceptions import NoCredentialsError
+
+    monkeypatch.setenv("RAG_PROVIDER", "bedrock")
+    assert ask_with(monkeypatch, error=NoCredentialsError()) == 2
+    assert "AWS" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("command", ["rag_assistant.ingestion.cli", "rag_assistant.retrieval.cli"])
+def test_other_commands_also_explain_missing_aws_credentials(
+    monkeypatch, docs_dir, capsys, command
+):
+    from importlib import import_module
+
+    from botocore.exceptions import NoCredentialsError
+
+    def fail(*args, **kwargs):
+        raise NoCredentialsError()
+
+    module = import_module(command)
+    monkeypatch.setenv("RAG_PROVIDER", "bedrock")
+    monkeypatch.setattr(module, "sync" if "ingestion" in command else "open_retriever", fail)
+    assert module.main([str(docs_dir)]) == 2
+    assert "AWS" in capsys.readouterr().err

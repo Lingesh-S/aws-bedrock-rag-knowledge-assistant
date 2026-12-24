@@ -3,8 +3,11 @@
 import os
 from pathlib import Path
 
-from langchain_aws import BedrockEmbeddings
+from botocore.config import Config
+from langchain_aws import BedrockEmbeddings, ChatBedrockConverse
 from langchain_core.embeddings import Embeddings
+from langchain_core.language_models import BaseChatModel
+from langchain_ollama import ChatOllama
 
 from rag_assistant.config import Settings
 
@@ -59,3 +62,24 @@ def get_embeddings(settings: Settings) -> Embeddings:
             credentials_profile_name=settings.aws_profile,
         )
     return LocalEmbeddings(settings.local_embedding_model, settings.models_dir)
+
+
+def get_chat_model(settings: Settings) -> BaseChatModel:
+    if settings.provider == "bedrock":
+        return ChatBedrockConverse(
+            model=settings.bedrock_chat_model,
+            region_name=settings.aws_region,
+            credentials_profile_name=settings.aws_profile,
+            max_tokens=4000,  # includes the model's thinking
+            # No temperature: this model rejects it. Effort controls how much it thinks.
+            reasoning_effort=settings.bedrock_effort,
+            # The first call with a new JSON schema can take about 90 seconds.
+            config=Config(read_timeout=180, retries={"mode": "standard", "max_attempts": 3}),
+        )
+    return ChatOllama(
+        model=settings.local_chat_model,
+        temperature=0,
+        reasoning=False,
+        num_ctx=8192,
+        num_predict=1500,
+    )

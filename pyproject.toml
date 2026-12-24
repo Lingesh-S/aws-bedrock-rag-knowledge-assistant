@@ -12,6 +12,7 @@ dependencies = [
     "langchain-aws>=1.10.4,<2",
     "langchain-chroma>=1.2,<2",
     "langchain-core>=1.9.6,<2",
+    "langchain-ollama>=1.2,<2",
     "langchain-text-splitters>=1.2,<2",
     "pydantic-settings>=2.16,<3",
     "pypdf>=7.4.2,<8",
@@ -20,6 +21,7 @@ dependencies = [
 
 [project.scripts]
 rag-ingest = "rag_assistant.ingestion.cli:main"
+rag-ask = "rag_assistant.generation.cli:main"
 rag-search = "rag_assistant.retrieval.cli:main"
 
 [dependency-groups]
