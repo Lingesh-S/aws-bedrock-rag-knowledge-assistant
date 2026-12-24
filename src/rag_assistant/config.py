@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     bedrock_embedding_model: str = "amazon.titan-embed-text-v2:0"
     local_embedding_model: str = "BAAI/bge-small-en-v1.5"
 
+    # Reranking always runs locally: Bedrock's rerank models are not offered in Mumbai.
+    reranker_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
+    candidates: int = Field(default=20, gt=0, description="Chunks passed to the reranker")
+
     chunk_size: int = Field(default=1200, gt=0, description="Largest chunk, in characters")
     chunk_overlap: int = Field(default=150, ge=0)
 

@@ -34,6 +34,23 @@ class LocalEmbeddings(Embeddings):
         return next(iter(self.model.query_embed(text))).tolist()
 
 
+class LocalReranker:
+    """A cross-encoder: reads question and chunk together, so it is slower but more precise."""
+
+    def __init__(self, model_name: str, cache_dir: Path):
+        self.model_name = model_name
+        self.cache_dir = cache_dir
+        self._model = None
+
+    def score(self, query: str, texts: list[str]) -> list[float]:
+        if self._model is None:
+            os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+            from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+            self._model = TextCrossEncoder(self.model_name, cache_dir=str(self.cache_dir))
+        return [float(score) for score in self._model.rerank(query, texts, batch_size=8)]
+
+
 def get_embeddings(settings: Settings) -> Embeddings:
     if settings.provider == "bedrock":
         return BedrockEmbeddings(
