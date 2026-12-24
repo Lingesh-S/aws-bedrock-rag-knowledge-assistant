@@ -2,13 +2,13 @@
 
 Question answering over documents with page citations, on AWS Bedrock or free local models.
 
-**Status: in progress.** Ingestion works. Retrieval, answers, the API and the UI are not built yet.
+**Status: in progress.** Ingestion and search work. Answers, the API and the UI are not built yet.
 
 | Milestone | State |
 |---|---|
 | 1. Ingestion: PDF, Markdown and text into ChromaDB | Done |
-| 2. Hybrid search and reranking | Next |
-| 3. Cited answers and "I don't know" | Planned |
+| 2. Hybrid search and reranking | Done |
+| 3. Cited answers and "I don't know" | Next |
 | 4. FastAPI and Streamlit | Planned |
 | 5. Evaluation | Planned |
 | 6. Docker and CI | Planned |
@@ -20,9 +20,10 @@ Needs [uv](https://docs.astral.sh/uv/). It installs Python 3.12 if you do not ha
 ```bash
 uv sync
 uv run rag-ingest data/sample
+uv run rag-search "What is a funnel account?"
 ```
 
-The first run downloads a 67 MB embedding model. Run the command again and unchanged files are skipped.
+The first runs download a 67 MB embedding model and an 80 MB reranking model. Run `rag-ingest` again and unchanged files are skipped.
 The index is made to match the folder, so files you remove from it are removed from the index.
 
 ## How ingestion works
@@ -33,6 +34,33 @@ The index is made to match the folder, so files you remove from it are removed f
 4. Chunks are stored in ChromaDB with a fingerprint of the file, so only new and changed files are embedded.
 
 Scanned PDFs need OCR first. They are reported, not silently skipped.
+
+## How search works
+
+1. Vector search finds chunks with a similar meaning. BM25 keyword search finds chunks with the same words.
+2. Reciprocal rank fusion merges the two lists into 20 candidates.
+3. A cross-encoder reads the question with each candidate and puts the best first.
+
+### What each step adds
+
+Measured on the four sample documents with local models, on a laptop CPU. A hit means a page that contains
+the answer was found.
+
+| Mode | 25 questions: Hit@1 | Hit@5 | 7 reference lookups: Hit@1 | Hit@5 | Median time |
+|---|---|---|---|---|---|
+| Vector | 68% | 100% | 14% | 29% | about 20 ms |
+| Keyword | 68% | 92% | 100% | 100% | under 1 ms |
+| Hybrid | 68% | 96% | 43% | 71% | about 10 ms |
+| Hybrid, reranked | **84%** | **100%** | **86%** | **100%** | about 900 ms |
+
+- Reranking puts the right page first more often. It is also nearly all of the search time.
+- Keyword search does not help on ordinary questions here. It is needed for references such as
+  `31 CFR 1020.220`, which vector search mostly misses.
+- The lookups were added after a first look showed vector search failing on references, so they test that
+  weakness on purpose. Both sets are small: one question is 4% of the first and 14% of the second.
+
+Reproduce with `uv run python -m evaluation.compare_retrieval`. Full output:
+[evaluation/retrieval_results.md](evaluation/retrieval_results.md).
 
 ## Using AWS Bedrock
 

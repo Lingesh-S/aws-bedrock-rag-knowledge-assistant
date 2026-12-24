@@ -43,6 +43,10 @@ Bedrock's rerank models are not listed for Mumbai. The `global.` profile can pro
 - **Each chunk starts with a header** (document, section, page) that is embedded with it, so a chunk still
   says what it is about when read alone.
 - **One collection per embedding model**, because vectors from different models cannot be compared.
+- **Hybrid search feeds a reranker.** Measured on the sample documents, reranking improves ordinary
+  questions and keyword search rescues exact references. Neither covers both alone.
+- **A reranker score alone cannot decide when to say "I don't know".** Some answerable questions score
+  lower than a related question the documents do not answer, so the answer step must also judge the evidence.
 - **Tests and CI use fake models** and never call AWS.
 
 ## Milestones
