@@ -1,0 +1,296 @@
+[
+  {
+    "kind": "question",
+    "question": "Do banks have to go back and collect owner details for accounts that were opened before the rule took effect?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      10
+    ],
+    "evidence": "not required to conduct retroactive reviews"
+  },
+  {
+    "kind": "question",
+    "question": "How long must a bank keep beneficial ownership identification records once an account is closed?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      7
+    ],
+    "evidence": "five years after the legal entity"
+  },
+  {
+    "kind": "question",
+    "question": "Is the Certification Form mandatory?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      7
+    ],
+    "evidence": "the form is optional"
+  },
+  {
+    "kind": "question",
+    "question": "Can I verify someone's identity from a copy of their ID if they are not there in person?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      6
+    ],
+    "evidence": "through a photocopy or other reproduction"
+  },
+  {
+    "kind": "question",
+    "question": "Who counts as the beneficial owner when a trust holds the shares?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      14
+    ],
+    "evidence": "is the trustee"
+  },
+  {
+    "kind": "question",
+    "question": "Are companies listed on a stock exchange in another country exempt from ownership checks?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      17
+    ],
+    "evidence": "listed on foreign exchanges"
+  },
+  {
+    "kind": "question",
+    "question": "What is the credit limit for the point of sale exemption?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      19
+    ],
+    "evidence": "up to a limit of $50,000"
+  },
+  {
+    "kind": "question",
+    "question": "Should cash transactions of two separate businesses with the same owner be added together for a CTR?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      21
+    ],
+    "evidence": "should not aggregate transactions"
+  },
+  {
+    "kind": "question",
+    "question": "Does a charity need tax-exempt status to be excluded from the legal entity customer definition?",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      16
+    ],
+    "evidence": "does not rely on the tax-exempt status"
+  },
+  {
+    "kind": "question",
+    "question": "What is the difference between human smuggling and human trafficking?",
+    "source": "fin-2020-a008-human-trafficking.pdf",
+    "pages": [
+      3
+    ],
+    "evidence": "human trafficking does not require movement"
+  },
+  {
+    "kind": "question",
+    "question": "Which SAR field is 38(h)?",
+    "source": "fin-2020-a008-human-trafficking.pdf",
+    "pages": [
+      1,
+      11
+    ],
+    "evidence": "38(h)"
+  },
+  {
+    "kind": "question",
+    "question": "How much money does human trafficking make each year?",
+    "source": "fin-2020-a008-human-trafficking.pdf",
+    "pages": [
+      2
+    ],
+    "evidence": "$150 billion"
+  },
+  {
+    "kind": "question",
+    "question": "What is a funnel account?",
+    "source": "fin-2020-a008-human-trafficking.pdf",
+    "pages": [
+      4
+    ],
+    "evidence": "Funnel accounts generally involve"
+  },
+  {
+    "kind": "question",
+    "question": "What physical signs might a teller notice in a trafficking victim?",
+    "source": "fin-2020-a008-human-trafficking.pdf",
+    "pages": [
+      6
+    ],
+    "evidence": "malnourishment"
+  },
+  {
+    "kind": "question",
+    "question": "How were bitcoin and prepaid cards used in the Harris case?",
+    "source": "fin-2020-a008-human-trafficking.pdf",
+    "pages": [
+      9
+    ],
+    "evidence": "Backpage.com"
+  },
+  {
+    "kind": "question",
+    "question": "What is a mirror transaction?",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      5
+    ],
+    "evidence": "mirror transaction"
+  },
+  {
+    "kind": "question",
+    "question": "How much foreign currency can Chinese citizens buy per year?",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      3
+    ],
+    "evidence": "approximately $50,000 each year"
+  },
+  {
+    "kind": "question",
+    "question": "What are daigou buyers?",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      7
+    ],
+    "evidence": "daigou"
+  },
+  {
+    "kind": "question",
+    "question": "What jobs do money mules claim to have when they open an account?",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      6,
+      9
+    ],
+    "evidence": "housewife"
+  },
+  {
+    "kind": "question",
+    "question": "What key term should a SAR about Chinese money laundering networks include?",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      1,
+      11
+    ],
+    "evidence": "CMLN-2025-A003"
+  },
+  {
+    "kind": "question",
+    "question": "How much did Americans lose to digital asset investment scams in 2025?",
+    "source": "fin-2026-alert005-scam-centers.pdf",
+    "pages": [
+      3
+    ],
+    "evidence": "$7.2 billion in 2025"
+  },
+  {
+    "kind": "question",
+    "question": "What is USDH?",
+    "source": "fin-2026-alert005-scam-centers.pdf",
+    "pages": [
+      6
+    ],
+    "evidence": "USDH"
+  },
+  {
+    "kind": "question",
+    "question": "Which region received the most money from cyber scam ACH transfers?",
+    "source": "fin-2026-alert005-scam-centers.pdf",
+    "pages": [
+      8
+    ],
+    "evidence": "Asia and Pacific $385,952,451.65"
+  },
+  {
+    "kind": "question",
+    "question": "How do launderers move stolen crypto between blockchains?",
+    "source": "fin-2026-alert005-scam-centers.pdf",
+    "pages": [
+      9
+    ],
+    "evidence": "Tron blockchain"
+  },
+  {
+    "kind": "question",
+    "question": "Can people who report violations of the BSA be rewarded?",
+    "source": "fin-2026-alert005-scam-centers.pdf",
+    "pages": [
+      16
+    ],
+    "evidence": "whistleblower incentive program"
+  },
+  {
+    "kind": "reference",
+    "question": "31 CFR 1020.220",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      4,
+      5
+    ],
+    "evidence": "1020.220"
+  },
+  {
+    "kind": "reference",
+    "question": "FIN-2014-A008",
+    "source": "fin-2020-a008-human-trafficking.pdf",
+    "pages": [
+      1,
+      7
+    ],
+    "evidence": "FIN-2014-A008"
+  },
+  {
+    "kind": "reference",
+    "question": "SAR field 38(n)",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      1,
+      11
+    ],
+    "evidence": "38(n)"
+  },
+  {
+    "kind": "reference",
+    "question": "FIN-2025-A002",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      2
+    ],
+    "evidence": "FIN-2025-A002"
+  },
+  {
+    "kind": "reference",
+    "question": "31 CFR 1010.230(e)(2)(xv)",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      18
+    ],
+    "evidence": "1010.230(e)(2)(xv)"
+  },
+  {
+    "kind": "reference",
+    "question": "section 6050I",
+    "source": "fin-2025-a003-cmln.pdf",
+    "pages": [
+      7
+    ],
+    "evidence": "6050I"
+  },
+  {
+    "kind": "reference",
+    "question": "FIN-2018-G001",
+    "source": "fin-2018-g001-cdd-faq.pdf",
+    "pages": [
+      1
+    ],
+    "evidence": "FIN-2018-G001"
+  }
+]
