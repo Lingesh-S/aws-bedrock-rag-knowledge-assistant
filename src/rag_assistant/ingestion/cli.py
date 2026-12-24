@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 
 from rag_assistant.config import Settings
+from rag_assistant.console import prepare_console
+from rag_assistant.errors import EXPECTED_ERRORS, explain
 from rag_assistant.ingestion.index import open_store, sync
 from rag_assistant.providers import get_embeddings
 
@@ -18,13 +20,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("folder", type=Path)
     folder = parser.parse_args(argv).folder
 
+    prepare_console()
     settings = Settings()
     print(f"Provider: {settings.provider}, embeddings: {settings.embedding_model}")
-    store = open_store(settings, get_embeddings(settings))
     try:
+        store = open_store(settings, get_embeddings(settings))
         report = sync(folder, store, settings.chunk_size, settings.chunk_overlap)
-    except ValueError as error:
-        print(f"Error: {error}", file=sys.stderr)
+    except EXPECTED_ERRORS as error:
+        print(f"Error: {explain(error, settings)}", file=sys.stderr)
         return 2
 
     print(
