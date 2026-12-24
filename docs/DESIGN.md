@@ -47,6 +47,12 @@ Bedrock's rerank models are not listed for Mumbai. The `global.` profile can pro
   questions and keyword search rescues exact references. Neither covers both alone.
 - **A reranker score alone cannot decide when to say "I don't know".** Some answerable questions score
   lower than a related question the documents do not answer, so the answer step must also judge the evidence.
+- **Citations are checked in code, not trusted.** The model must quote its source word for word, and a claim
+  whose quote is not found is removed. Case, punctuation and footnote numbers may differ; words and numbers
+  may not.
+- **The quote comes before the statement in the JSON**, so the model finds evidence before wording the answer.
+- **Bedrock uses JSON schema output, no temperature and low effort.** The answer model rejects a custom
+  temperature and thinks by default, and thinking is billed as output.
 - **Tests and CI use fake models** and never call AWS.
 
 ## Milestones

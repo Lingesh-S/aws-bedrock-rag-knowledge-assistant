@@ -2,25 +2,29 @@
 
 Question answering over documents with page citations, on AWS Bedrock or free local models.
 
-**Status: in progress.** Ingestion and search work. Answers, the API and the UI are not built yet.
+**Status: in progress.** Ingestion, search and cited answers work. The API and the UI are not built yet.
 
 | Milestone | State |
 |---|---|
 | 1. Ingestion: PDF, Markdown and text into ChromaDB | Done |
 | 2. Hybrid search and reranking | Done |
-| 3. Cited answers and "I don't know" | Next |
-| 4. FastAPI and Streamlit | Planned |
+| 3. Cited answers and "I don't know" | Done |
+| 4. FastAPI and Streamlit | Next |
 | 5. Evaluation | Planned |
 | 6. Docker and CI | Planned |
 
 ## Run it
 
-Needs [uv](https://docs.astral.sh/uv/). It installs Python 3.12 if you do not have it.
+Needs [uv](https://docs.astral.sh/uv/), which installs Python 3.12 if you do not have it, and
+[Ollama](https://ollama.com/) for answers.
 
 ```bash
 uv sync
 uv run rag-ingest data/sample
 uv run rag-search "What is a funnel account?"
+
+ollama pull qwen3.5:4b
+uv run rag-ask "What is a funnel account?"
 ```
 
 The first runs download a 67 MB embedding model and an 80 MB reranking model. Run `rag-ingest` again and unchanged files are skipped.
@@ -62,9 +66,25 @@ the answer was found.
 Reproduce with `uv run python -m evaluation.compare_retrieval`. Full output:
 [evaluation/retrieval_results.md](evaluation/retrieval_results.md).
 
+## How answers work
+
+1. If even the best chunk is clearly unrelated, the answer is "I don't know" and no model is called.
+2. Otherwise the model gets the top 5 chunks and returns JSON: whether they answer the question, and a list
+   of claims. Each claim has a word-for-word quote and one sentence.
+3. Code checks that every quote is really in the documents. Claims that fail are removed.
+4. If no claim is left, the answer is "I don't know".
+
+This proves that the cited text exists. It does not prove that the sentence reads the quote correctly,
+which the evaluation milestone will measure.
+
+First check with the local model `qwen3.5:4b`: of 25 answerable questions it answered 22, all citing a right
+page, and wrongly refused 3. It refused all 8 unanswerable questions. This is a small sample.
+
 ## Using AWS Bedrock
 
-Set `RAG_PROVIDER=bedrock` (see `.env.example`). This makes paid calls to Amazon Titan Text Embeddings V2.
+Set `RAG_PROVIDER=bedrock` (see `.env.example`). This makes paid calls to Amazon Titan Text Embeddings V2
+for ingestion and search, and to `in.anthropic.claude-haiku-5-5` for answers. Run `rag-ingest` again after
+switching, because each embedding model has its own index.
 Credentials come from your AWS profile and are never stored in this project.
 This path has not been run against a live AWS account yet.
 
