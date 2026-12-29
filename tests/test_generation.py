@@ -1,9 +1,9 @@
 import pytest
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessageChunk
 
 from rag_assistant.config import Settings
 from rag_assistant.errors import GenerationError
-from rag_assistant.generation.answerer import DONT_KNOW, Answerer
+from rag_assistant.generation.answerer import DONT_KNOW, Answer, Answerer, Searched, Sentence
 from rag_assistant.generation.citations import find_quote
 from rag_assistant.generation.model import Generation, StructuredModel
 from rag_assistant.generation.prompt import build_prompt
@@ -35,9 +35,11 @@ class FakeModel:
         self.answer = ModelAnswer(answerable=answerable, claims=list(claims))
         self.calls = 0
 
-    def generate(self, system, prompt):
+    def stream(self, system, prompt):
         self.calls += 1
-        return Generation(self.answer, input_tokens=1000, output_tokens=100)
+        if self.answer.answerable:
+            yield from self.answer.claims
+        yield Generation(self.answer, input_tokens=1000, output_tokens=100)
 
 
 def ask(model, results=RESULTS):
@@ -182,37 +184,77 @@ def test_answer_reports_the_tokens_used():
     assert (answer.input_tokens, answer.output_tokens) == (1000, 100)
 
 
+def test_stream_sends_only_checked_sentences():
+    answerer = Answerer(FakeRetriever(RESULTS), FakeModel(LIMIT, FAKE, YEARS), 5, -8)
+    searched, first, second, answer = answerer.stream("A question?")
+    assert isinstance(searched, Searched) and searched.passages == 2
+    assert isinstance(first, Sentence) and first.text == "The daily limit is $10,000. [1]"
+    assert first.citation.page == 1
+    assert second.text == "Records are kept five years. [2]"
+    assert isinstance(answer, Answer) and answer.dropped_claims == 1
+
+
 # Model call
 
 
 class FakeChat:
-    """Stands in for a LangChain chat model that returns raw and parsed output."""
+    """Stands in for a LangChain chat model. Each output is streamed a few characters at a time."""
 
     def __init__(self, *outputs):
         self.outputs = list(outputs)
+        self.first = self
 
     def with_structured_output(self, schema, **kwargs):
         return self
 
-    def invoke(self, messages):
-        raw = AIMessage(
+    def stream(self, messages):
+        text = self.outputs.pop(0)
+        for start in range(0, len(text), 7):
+            self.sent = text[: start + 7]
+            yield AIMessageChunk(text[start : start + 7])
+        yield AIMessageChunk(
             "", usage_metadata={"input_tokens": 10, "output_tokens": 2, "total_tokens": 12}
         )
-        return {"raw": raw, "parsed": self.outputs.pop(0), "parsing_error": None}
 
 
 GOOD = ModelAnswer(answerable=False, claims=[])
+TWO_CLAIMS = ModelAnswer(answerable=True, claims=[LIMIT, YEARS])
 
 
-def test_broken_output_is_retried_once_and_both_calls_are_counted():
-    generation = StructuredModel(FakeChat(None, GOOD)).generate("s", "p")
+def test_first_claim_arrives_before_the_model_has_finished():
+    chat = FakeChat(TWO_CLAIMS.model_dump_json())
+    stream = StructuredModel(chat).stream("s", "p")
+    assert next(stream) == LIMIT
+    assert YEARS.statement not in chat.sent
+    second, generation = stream
+    assert second == YEARS
+    assert generation.answer == TWO_CLAIMS
+
+
+def test_claims_are_not_streamed_when_the_model_says_not_answerable():
+    answer = ModelAnswer(answerable=False, claims=[LIMIT, YEARS])
+    events = list(StructuredModel(FakeChat(answer.model_dump_json())).stream("s", "p"))
+    assert [type(e) for e in events] == [Generation]
+
+
+@pytest.mark.parametrize("broken", ["", "not json", '{"answerable": true, "claims": [{"sou'])
+def test_broken_output_is_retried_once_and_both_calls_are_counted(broken):
+    [generation] = StructuredModel(FakeChat(broken, GOOD.model_dump_json())).stream("s", "p")
     assert generation.answer == GOOD
     assert generation.input_tokens == 20
 
 
 def test_output_that_stays_broken_is_an_error():
     with pytest.raises(GenerationError, match="valid"):
-        StructuredModel(FakeChat(None, None)).generate("s", "p")
+        list(StructuredModel(FakeChat("", "")).stream("s", "p"))
+
+
+def test_output_cut_off_after_a_claim_was_shown_is_not_retried():
+    text = TWO_CLAIMS.model_dump_json()
+    stream = StructuredModel(FakeChat(text[:-20], text)).stream("s", "p")
+    assert next(stream) == LIMIT
+    with pytest.raises(GenerationError):
+        list(stream)
 
 
 # Providers
@@ -229,23 +271,27 @@ def test_bedrock_request_follows_the_documented_limits(monkeypatch):
     chat = get_chat_model(Settings(provider="bedrock"))
     sent = {}
 
-    def converse(**kwargs):
+    def converse_stream(**kwargs):
         sent.update(kwargs)
+        block = {"contentBlockIndex": 0}
         return {
             "ResponseMetadata": {"HTTPStatusCode": 200, "HTTPHeaders": {}},
-            "output": {
-                "message": {
-                    "role": "assistant",
-                    "content": [{"text": GOOD.model_dump_json()}],
-                }
-            },
-            "stopReason": "end_turn",
-            "usage": {"inputTokens": 5, "outputTokens": 3, "totalTokens": 8},
-            "metrics": {"latencyMs": 1},
+            "stream": [
+                {"messageStart": {"role": "assistant"}},
+                {"contentBlockDelta": {**block, "delta": {"text": GOOD.model_dump_json()}}},
+                {"contentBlockStop": block},
+                {"messageStop": {"stopReason": "end_turn"}},
+                {
+                    "metadata": {
+                        "usage": {"inputTokens": 5, "outputTokens": 3, "totalTokens": 8},
+                        "metrics": {"latencyMs": 1},
+                    }
+                },
+            ],
         }
 
-    monkeypatch.setattr(chat.client, "converse", converse)
-    generation = StructuredModel(chat).generate("system text", "question")
+    monkeypatch.setattr(chat.client, "converse_stream", converse_stream)
+    [generation] = StructuredModel(chat).stream("system text", "question")
 
     assert generation.answer == GOOD
     assert generation.input_tokens == 5
