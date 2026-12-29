@@ -135,3 +135,7 @@ def test_empty_question_is_an_error(retriever):
 def test_empty_index_is_an_error(store):
     with pytest.raises(ValueError, match="rag-ingest"):
         Retriever(store, PrefersScams())
+
+
+def test_documents_are_listed_with_their_number_of_chunks(retriever):
+    assert retriever.documents == [{"source": "guide.pdf", "title": "Guide", "chunks": 5}]

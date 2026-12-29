@@ -1,6 +1,7 @@
 """Finds the chunks that best match a question."""
 
 from dataclasses import dataclass
+from threading import Lock
 from typing import Literal, Protocol, get_args
 
 from langchain_chroma import Chroma
@@ -45,14 +46,28 @@ class Retriever:
             )
         }
         self._store = store
+        self._lock = Lock()
         self._keywords = KeywordIndex(list(self._documents.values()))
         self._reranker = reranker
         self._candidates = candidates
 
+    @property
+    def documents(self) -> list[dict]:
+        """Indexed files with their number of chunks."""
+        files: dict[str, dict] = {}
+        for document in self._documents.values():
+            source, title = document.metadata["source"], document.metadata["title"]
+            files.setdefault(source, {"source": source, "title": title, "chunks": 0})
+            files[source]["chunks"] += 1
+        return [files[source] for source in sorted(files)]
+
     def search(self, query: str, mode: Mode = "reranked", top_k: int = 5) -> list[SearchResult]:
         if not query.strip():
             raise ValueError("the question is empty")
+        with self._lock:  # the API searches from several threads, and the models are shared
+            return self._search(query, mode, top_k)
 
+    def _search(self, query: str, mode: Mode, top_k: int) -> list[SearchResult]:
         depth = max(self._candidates, top_k)
         if mode == "vector":
             ids = self._vector_search(query, depth)

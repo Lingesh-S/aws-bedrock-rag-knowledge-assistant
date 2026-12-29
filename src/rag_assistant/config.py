@@ -40,6 +40,10 @@ class Settings(BaseSettings):
     chroma_dir: Path = Path(".chroma")
     models_dir: Path = Path(".models")
 
+    # The API has no sign-in. Keep it on this computer unless something in front protects it.
+    api_host: str = "127.0.0.1"
+    api_port: int = 8100
+
     @model_validator(mode="after")
     def overlap_fits_in_chunk(self):
         if self.chunk_overlap >= self.chunk_size:
