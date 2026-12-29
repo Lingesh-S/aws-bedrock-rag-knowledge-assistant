@@ -51,6 +51,9 @@ Bedrock's rerank models are not listed for Mumbai. The `global.` profile can pro
   whose quote is not found is removed. Case, punctuation and footnote numbers may differ; words and numbers
   may not.
 - **The quote comes before the statement in the JSON**, so the model finds evidence before wording the answer.
+- **Streaming works by sentence, not by token.** Tokens would put unchecked text on screen.
+- **The page treats document text as plain text**, so a document cannot add images, links or formulas to it.
+- **API errors are short.** Details such as host names go to the API log only.
 - **Bedrock uses JSON schema output, no temperature and low effort.** The answer model rejects a custom
   temperature and thinks by default, and thinking is billed as output.
 - **Tests and CI use fake models** and never call AWS.
