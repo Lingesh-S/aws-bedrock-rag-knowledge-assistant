@@ -1,0 +1,152 @@
+[
+  {
+    "quote": "human trafficking does not require movement",
+    "statement": "A person can be trafficked without being moved.",
+    "supported": true
+  },
+  {
+    "quote": "human trafficking does not require movement",
+    "statement": "Human trafficking always involves crossing a border.",
+    "supported": false
+  },
+  {
+    "quote": "must be maintained for a period of five years after the legal entity's account is closed",
+    "statement": "The records are kept for five years after the account closes.",
+    "supported": true
+  },
+  {
+    "quote": "must be maintained for a period of five years after the legal entity's account is closed",
+    "statement": "The records are kept for five years after the account is opened.",
+    "supported": false
+  },
+  {
+    "quote": "the form is optional and provided for the convenience of covered financial institutions",
+    "statement": "Banks do not have to use the form.",
+    "supported": true
+  },
+  {
+    "quote": "the form is optional and provided for the convenience of covered financial institutions",
+    "statement": "Banks must use the form.",
+    "supported": false
+  },
+  {
+    "quote": "have skyrocketed from $907 million in 2021 to $7.2 billion in 2025",
+    "statement": "Losses in 2025 were $7.2 billion.",
+    "supported": true
+  },
+  {
+    "quote": "have skyrocketed from $907 million in 2021 to $7.2 billion in 2025",
+    "statement": "Losses in 2021 were $7.2 billion.",
+    "supported": false
+  },
+  {
+    "quote": "have skyrocketed from $907 million in 2021 to $7.2 billion in 2025",
+    "statement": "Losses rose more than sevenfold between 2021 and 2025.",
+    "supported": true
+  },
+  {
+    "quote": "generating an estimated $150 billion worldwide per year",
+    "statement": "Human trafficking generates about $150 billion a year in the United States.",
+    "supported": false
+  },
+  {
+    "quote": "generating an estimated $150 billion worldwide per year",
+    "statement": "It is estimated to make $150 billion a year around the world.",
+    "supported": true
+  },
+  {
+    "quote": "Asia and Pacific $385,952,451.65 Europe $145,732,317.57",
+    "statement": "Asia and Pacific received more than Europe.",
+    "supported": true
+  },
+  {
+    "quote": "Asia and Pacific $385,952,451.65 Europe $145,732,317.57",
+    "statement": "Europe received more than Asia and Pacific.",
+    "supported": false
+  },
+  {
+    "quote": "Huione Group launched a stablecoin, USDH, that it explicitly advertised as unfreezable",
+    "statement": "USDH is a stablecoin from Huione Group.",
+    "supported": true
+  },
+  {
+    "quote": "Huione Group launched a stablecoin, USDH, that it explicitly advertised as unfreezable",
+    "statement": "Regulators confirmed that USDH cannot be frozen.",
+    "supported": false
+  },
+  {
+    "quote": "financial institutions should not aggregate transactions involving those businesses with those of each other",
+    "statement": "Banks should add the transactions of these businesses together.",
+    "supported": false
+  },
+  {
+    "quote": "financial institutions should not aggregate transactions involving those businesses with those of each other",
+    "statement": "The transactions of these businesses should be treated separately.",
+    "supported": true
+  },
+  {
+    "quote": "CMLNs may also provide money mules with counterfeit Chinese passports to facilitate account opening",
+    "statement": "Money mules may get fake passports so they can open accounts.",
+    "supported": true
+  },
+  {
+    "quote": "CMLNs may also provide money mules with counterfeit Chinese passports to facilitate account opening",
+    "statement": "Every money mule is given a fake passport.",
+    "supported": false
+  },
+  {
+    "quote": "Buyers of commercial sex use prepaid cards",
+    "statement": "Prepaid cards are illegal in the United States.",
+    "supported": false
+  },
+  {
+    "quote": "the beneficial owner under the ownership/equity prong is the trustee",
+    "statement": "The trustee counts as the beneficial owner.",
+    "supported": true
+  },
+  {
+    "quote": "the beneficial owner under the ownership/equity prong is the trustee",
+    "statement": "The person who set up the trust counts as the beneficial owner.",
+    "supported": false
+  },
+  {
+    "quote": "up to a limit of $50,000",
+    "statement": "The limit is $50,000.",
+    "supported": true
+  },
+  {
+    "quote": "up to a limit of $50,000",
+    "statement": "The limit is $50,000 per month for each customer.",
+    "supported": false
+  },
+  {
+    "quote": "Financial institutions are not required to conduct retroactive reviews to obtain beneficial ownership information from customers with accounts opened prior to May 11, 2018",
+    "statement": "Accounts opened in 2017 do not have to be reviewed again just to collect owner details.",
+    "supported": true
+  },
+  {
+    "quote": "Financial institutions are not required to conduct retroactive reviews to obtain beneficial ownership information from customers with accounts opened prior to May 11, 2018",
+    "statement": "Banks are forbidden from reviewing accounts opened before May 11, 2018.",
+    "supported": false
+  },
+  {
+    "quote": "swapping USDT tokens originating from scams from the Ethereum blockchain to the Tron blockchain",
+    "statement": "Launderers swap USDT from Ethereum to Tron.",
+    "supported": true
+  },
+  {
+    "quote": "swapping USDT tokens originating from scams from the Ethereum blockchain to the Tron blockchain",
+    "statement": "Launderers swap USDT from Tron to Ethereum.",
+    "supported": false
+  },
+  {
+    "quote": "A customer shows signs of poor hygiene, malnourishment, fatigue",
+    "statement": "A trafficking victim may look tired or underfed.",
+    "supported": true
+  },
+  {
+    "quote": "A customer shows signs of poor hygiene, malnourishment, fatigue",
+    "statement": "A tired customer is definitely a trafficking victim.",
+    "supported": false
+  }
+]
