@@ -98,33 +98,33 @@ class Answerer:
 
 
 class _CitationChecker:
-    """Accepts claims whose quote is real, and numbers the pages in the order they are used."""
+    """Accepts claims whose quote is real, and numbers the quotes in the order they are used."""
 
     def __init__(self, results: list[SearchResult]):
         self._results = results
         self._texts = [result.text for result in results]
-        self._by_place: dict[tuple, Citation] = {}
+        self._by_quote: dict[tuple, Citation] = {}
 
     @property
     def citations(self) -> list[Citation]:
-        return list(self._by_place.values())
+        return list(self._by_quote.values())
 
     def check(self, claim: Claim) -> Sentence | None:
         index = find_quote(claim.quote, self._texts, preferred=claim.source - 1)
         if index is None:
             return None
         found = self._results[index]
-        place = (found.source, found.page, found.section)
-        if place not in self._by_place:
-            self._by_place[place] = Citation(
-                number=len(self._by_place) + 1,
+        key = (found.source, found.page, found.section, claim.quote)
+        if key not in self._by_quote:
+            self._by_quote[key] = Citation(
+                number=len(self._by_quote) + 1,
                 source=found.source,
                 title=found.title,
                 page=found.page,
                 section=found.section,
                 quote=claim.quote,
             )
-        citation = self._by_place[place]
+        citation = self._by_quote[key]
         return Sentence(f"{claim.statement.strip()} [{citation.number}]", citation)
 
 

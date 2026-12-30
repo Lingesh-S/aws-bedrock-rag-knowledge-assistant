@@ -153,6 +153,16 @@ def test_citations_are_numbered_in_order_of_use_and_reused():
     assert [c.page for c in answer.citations] == [2, 1]
 
 
+def test_two_quotes_from_one_page_are_both_shown():
+    per_customer = Claim(source=1, quote="for each customer", statement="It is per customer.")
+    answer = ask(FakeModel(LIMIT, per_customer))
+    assert answer.text == "The daily limit is $10,000. [1] It is per customer. [2]"
+    assert [(c.page, c.quote) for c in answer.citations] == [
+        (1, "The limit is $10,000 per day"),
+        (1, "for each customer"),
+    ]
+
+
 def test_invented_quote_is_dropped():
     answer = ask(FakeModel(LIMIT, FAKE))
     assert "$20,000" not in answer.text
