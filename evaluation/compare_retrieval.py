@@ -12,7 +12,7 @@ from pathlib import Path
 from rag_assistant.config import Settings
 from rag_assistant.retrieval.retriever import MODES, Retriever, open_retriever
 
-QUESTIONS = Path(__file__).with_name("retrieval_questions.json")
+QUESTIONS = Path(__file__).with_name("questions.json")
 
 
 def first_relevant_rank(found: list[tuple[str, int | None]], item: dict) -> int | None:

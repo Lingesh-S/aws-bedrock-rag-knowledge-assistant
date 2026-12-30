@@ -10,7 +10,11 @@ from rag_assistant.ingestion.loaders import load_file
 
 ROOT = Path(__file__).parent.parent
 SAMPLE = ROOT / "data" / "sample"
-QUESTIONS = json.loads((ROOT / "evaluation" / "retrieval_questions.json").read_text("utf-8"))
+QUESTIONS = [
+    item
+    for item in json.loads((ROOT / "evaluation" / "questions.json").read_text("utf-8"))
+    if item["kind"] != "unanswerable"
+]
 
 
 @cache

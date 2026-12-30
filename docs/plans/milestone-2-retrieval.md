@@ -11,7 +11,7 @@ what each retrieval step adds.
 | `retrieval/retriever.py` | `Retriever.search(query, mode, top_k) -> list[SearchResult]` |
 | `retrieval/cli.py` | `rag-search` command |
 | `providers.py` | `LocalReranker.score(query, texts) -> list[float]` |
-| `evaluation/retrieval_questions.json` | Questions with the pages that answer them |
+| `evaluation/questions.json` | Questions with the pages that answer them |
 | `evaluation/compare_retrieval.py` | Hit@1, Hit@5, MRR@10 and time for each mode |
 
 ## Tasks (test first)
