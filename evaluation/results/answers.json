@@ -1,0 +1,889 @@
+{
+  "model": "qwen3.5:4b",
+  "judge": "phi4-mini:latest",
+  "records": [
+    {
+      "question": "Do banks have to go back and collect owner details for accounts that were opened before the rule took effect?",
+      "kind": "question",
+      "answered": true,
+      "text": "Banks are not required to go back and collect owner details for accounts that were opened before the rule took effect. [1]",
+      "sentences": [
+        {
+          "text": "Banks are not required to go back and collect owner details for accounts that were opened before the rule took effect.",
+          "quote": "Financial institutions are not required to conduct retroactive reviews to obtain beneficial ownership information from customers with accounts opened prior to May 11, 2018.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 10,
+          "supported": true,
+          "reason": "The quote directly states that financial institutions are not required to conduct retroactive reviews for beneficial ownership information for accounts opened before May 11, 2018, which supports the statement that banks are not required to collect owner details for accounts opened before the rule took effect."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1311,
+      "output_tokens": 82,
+      "error": null,
+      "seconds": 26.1
+    },
+    {
+      "question": "How long must a bank keep beneficial ownership identification records once an account is closed?",
+      "kind": "question",
+      "answered": true,
+      "text": "All verification records must be retained for a period of five years after the record is made. [1] Identifying information, including the Certification Form or its equivalent, must be maintained for a period of five years after the legal entity's account is closed. [2]",
+      "sentences": [
+        {
+          "text": "All verification records must be retained for a period of five years after the record is made.",
+          "quote": "all verification records must be retained for a period of five years after the record is made.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 7,
+          "supported": true,
+          "reason": "The quote directly states that 'all verification records must be retained for a period of five years after the record is made,' which supports the statement that 'All verification records must be retained for a period of five years after the record is made.'"
+        },
+        {
+          "text": "Identifying information, including the Certification Form or its equivalent, must be maintained for a period of five years after the legal entity's account is closed.",
+          "quote": "Identifying information, including the Certification Form or its equivalent, must be maintained for a period of five years after the legal entity's account is closed.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 7,
+          "supported": true,
+          "reason": "The quote directly restates the statement without any changes in wording, meaning, or implications. It is an exact match, indicating that the quote supports the statement."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1248,
+      "output_tokens": 137,
+      "error": null,
+      "seconds": 4.7
+    },
+    {
+      "question": "Is the Certification Form mandatory?",
+      "kind": "question",
+      "answered": true,
+      "text": "The Certification Form is not mandatory because there is no requirement for covered financial institutions to use it. [1] The form is considered optional and serves only as a convenient method for obtaining beneficial ownership information. [2]",
+      "sentences": [
+        {
+          "text": "The Certification Form is not mandatory because there is no requirement for covered financial institutions to use it.",
+          "quote": "There is no requirement that covered financial institutions use the Certification Form.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 7,
+          "supported": true,
+          "reason": "The quote directly states that there is no requirement for covered financial institutions to use the Certification Form, which supports the statement that the Certification Form is not mandatory for covered financial institutions. The meaning of the quote and the statement are consistent, and no additional information is needed to understand the statement."
+        },
+        {
+          "text": "The form is considered optional and serves only as a convenient method for obtaining beneficial ownership information.",
+          "quote": "Rather, the form is optional and provided for the convenience of covered financial institutions as one possible method to obtain the required beneficial ownership information.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 7,
+          "supported": true,
+          "reason": "The quote directly states that the form is 'optional and provided for the convenience of covered financial institutions as one possible method to obtain the required beneficial ownership information,' which aligns with the statement that the form is 'considered optional and serves only as a convenient method for obtaining beneficial ownership information.' The meaning of the quote supports the statement without any contradictions or omissions."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1076,
+      "output_tokens": 118,
+      "error": null,
+      "seconds": 6.4
+    },
+    {
+      "question": "Can I verify someone's identity from a copy of their ID if they are not there in person?",
+      "kind": "question",
+      "answered": true,
+      "text": "Covered financial institutions can verify the identity of a beneficial owner who is not present in person using a photocopy or other reproduction of a valid identity document. [1] A covered financial institution's policies may allow accepting photocopies of a driver's license to verify identity when the beneficial owner is not present. [2] Documentary verification can include unexpired government-issued identification with a photograph, such as a driver's license or passport. [3]",
+      "sentences": [
+        {
+          "text": "Covered financial institutions can verify the identity of a beneficial owner who is not present in person using a photocopy or other reproduction of a valid identity document.",
+          "quote": "covered financial institutions may verify the identity of a beneficial owner who does not appear in person, through a photocopy or other reproduction of a valid identity document",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 6,
+          "supported": true,
+          "reason": "The quote directly supports the statement by explaining that covered financial institutions have the authority to verify the identity of a beneficial owner who is not present in person through a photocopy or other reproduction of a valid identity document."
+        },
+        {
+          "text": "A covered financial institution's policies may allow accepting photocopies of a driver's license to verify identity when the beneficial owner is not present.",
+          "quote": "a covered financial institution's policies and procedures may state that the institution will accept photocopies of a driver's license from the legal entity customer to verify the beneficial owner(s)' identity if the beneficial owner is not present",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 4,
+          "supported": true,
+          "reason": "The quote directly supports the statement by indicating that a covered financial institution's policies and procedures may include accepting photocopies of a driver's license to verify the identity of the beneficial owner when the beneficial owner is not present."
+        },
+        {
+          "text": "Documentary verification can include unexpired government-issued identification with a photograph, such as a driver's license or passport.",
+          "quote": "Documentary verification may include unexpired government-issued identification evidencing nationality or residence and bearing a photograph or similar safeguard, such as a driver's license or passport",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 5,
+          "supported": true,
+          "reason": "The quote directly states that documentary verification may include unexpired government-issued identification with a photograph or similar safeguard, such as a driver's license or passport, which matches the statement that documentary verification can include unexpired government-issued identification with a photograph, such as a driver's license or passport."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1373,
+      "output_tokens": 245,
+      "error": null,
+      "seconds": 7.0
+    },
+    {
+      "question": "Who counts as the beneficial owner when a trust holds the shares?",
+      "kind": "question",
+      "answered": true,
+      "text": "When a trust owns 25 percent or more of the equity interests of a legal entity customer, the trustee is identified as the beneficial owner. [1] The trustee counts as the beneficial owner even if that trustee is a legal entity rather than a natural person. [2]",
+      "sentences": [
+        {
+          "text": "When a trust owns 25 percent or more of the equity interests of a legal entity customer, the trustee is identified as the beneficial owner.",
+          "quote": "If a trust owns directly or indirectly, through any contract, arrangement, understanding, relationship or otherwise, 25 percent or more of the equity interests of a legal entity customer, the beneficial owner under the ownership/ equity prong is the trustee.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 14,
+          "supported": true,
+          "reason": "The quote directly states that if a trust owns 25 percent or more of the equity interests of a legal entity customer, the beneficial owner under the ownership/ equity prong is the trustee. This supports the statement that when a trust owns 25 percent or more of the equity interests of a legal entity customer, the trustee is identified as the beneficial owner."
+        },
+        {
+          "text": "The trustee counts as the beneficial owner even if that trustee is a legal entity rather than a natural person.",
+          "quote": "If a trust owns directly or indirectly, through any contract, arrangement, understanding, relationship, or otherwise, 25 percent or more of the equity interests of a legal entity customer, the beneficial owner for purposes of the ownership/equity prong is the trustee, regardless of whether the trustee is a natural person or a legal entity.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 14,
+          "supported": true,
+          "reason": "The quote explicitly states that the beneficial owner for purposes of the ownership/equity prong is the trustee, regardless of whether the trustee is a natural person or a legal entity. This directly supports the statement that the trustee counts as the beneficial owner even if that trustee is a legal entity rather than a natural person."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1165,
+      "output_tokens": 209,
+      "error": null,
+      "seconds": 6.1
+    },
+    {
+      "question": "Are companies listed on a stock exchange in another country exempt from ownership checks?",
+      "kind": "question",
+      "answered": true,
+      "text": "Companies listed on foreign exchanges are not excluded from the definition of legal entity customer. [1] Because companies listed on foreign exchanges may not be subject to the same public disclosure requirements as U.S. companies, collecting their beneficial ownership information is required. [2] Financial institutions cannot use a risk-based approach to collect beneficial ownership information from companies listed on foreign exchanges. [3]",
+      "sentences": [
+        {
+          "text": "Companies listed on foreign exchanges are not excluded from the definition of legal entity customer.",
+          "quote": "Companies listed on foreign exchanges are not excluded from the definition of legal entity customer.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 16,
+          "supported": true,
+          "reason": "The quote directly states that companies listed on foreign exchanges are not excluded from the definition of legal entity customer, which supports the statement."
+        },
+        {
+          "text": "Because companies listed on foreign exchanges may not be subject to the same public disclosure requirements as U.S. companies, collecting their beneficial ownership information is required.",
+          "quote": "Such companies may not be subject to the same or similar public disclosure and reporting requirements as companies publicly traded in the United States and, therefore, collecting beneficial ownership information for them is required.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 16,
+          "supported": true,
+          "reason": "The quote directly states that companies may not be subject to the same or similar public disclosure and reporting requirements as companies publicly traded in the United States, which implies that collecting beneficial ownership information for them is required. This supports the statement that because companies listed on foreign exchanges may not be subject to the same public disclosure requirements as U.S. companies, collecting their beneficial ownership information is required."
+        },
+        {
+          "text": "Financial institutions cannot use a risk-based approach to collect beneficial ownership information from companies listed on foreign exchanges.",
+          "quote": "Financial institutions may not take a 'risk-based approach' to collecting the required beneficial ownership information from legal entity customers that are listed on foreign exchanges.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 17,
+          "supported": false,
+          "reason": "The quote states that financial institutions 'may not take a risk-based approach,' which implies that there is a possibility but not a certainty that they cannot use such an approach. The statement uses 'cannot,' which is a stronger term than 'may not.' Therefore, the quote does not fully support the statement because it does not confirm that financial institutions are absolutely prohibited from using a risk-based approach."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1123,
+      "output_tokens": 204,
+      "error": null,
+      "seconds": 5.9
+    },
+    {
+      "question": "What is the credit limit for the point of sale exemption?",
+      "kind": "question",
+      "answered": true,
+      "text": "The point of sale exception applies to accounts opened at the cash register or for use at the private label retailer only with a credit limit of up to $50,000. [1]",
+      "sentences": [
+        {
+          "text": "The point of sale exception applies to accounts opened at the cash register or for use at the private label retailer only with a credit limit of up to $50,000.",
+          "quote": "up to a limit of $50,000.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 19,
+          "supported": false,
+          "reason": "The quote specifies an upper limit of $50,000 but does not mention the point of sale exception, the cash register, or the private label retailer. Therefore, the statement adds details not contained in the quote."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1177,
+      "output_tokens": 76,
+      "error": null,
+      "seconds": 3.7
+    },
+    {
+      "question": "Should cash transactions of two separate businesses with the same owner be added together for a CTR?",
+      "kind": "question",
+      "answered": true,
+      "text": "Financial institutions must aggregate currency transactions if they have knowledge that the transactions are by or on behalf of any person and total more than $10,000 in cash in or cash out during any one business day. [1] Unless there is an affirmative reason to believe otherwise, financial institutions should presume that different businesses sharing a common owner are operating separately and independently. [2] Absent indications that the businesses are not operating independently, such as being staffed by the same employees or located at the same address, financial institutions should not aggregate transactions between separate businesses with the same owner. [3]",
+      "sentences": [
+        {
+          "text": "Financial institutions must aggregate currency transactions if they have knowledge that the transactions are by or on behalf of any person and total more than $10,000 in cash in or cash out during any one business day.",
+          "quote": "As a general matter, financial institutions are required to aggregate multiple currency transactions \"if the financial institution has knowledge that [the multiple transactions] are by or on behalf of any person and result in either cash in or cash out totaling more than $10,000 during any one business day.\"",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 21,
+          "supported": true,
+          "reason": "The quote directly supports the statement. It specifies the conditions under which financial institutions are required to aggregate multiple currency transactions, which include transactions that are by or on behalf of any person and result in either cash in or cash out totaling more than $10,000 during any one business day. The statement simplifies the quote by removing the 'as a general matter' phrase but retains the essential conditions and the $10,000 threshold, which are both present in the quote."
+        },
+        {
+          "text": "Unless there is an affirmative reason to believe otherwise, financial institutions should presume that different businesses sharing a common owner are operating separately and independently.",
+          "quote": "With respect to legal entity customers that may share a common owner, unless there is an affirmative reason to believe otherwise, covered financial institutions should presume that different businesses that share a common owner are operating separately and independently from each other and from the common owner.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 21,
+          "supported": true,
+          "reason": "The statement is supported by the quote because it directly reflects the same meaning. The quote states that covered financial institutions should presume different businesses with a common owner are operating separately and independently unless there is an affirmative reason to believe otherwise. The wording is slightly different, but the meaning is the same."
+        },
+        {
+          "text": "Absent indications that the businesses are not operating independently, such as being staffed by the same employees or located at the same address, financial institutions should not aggregate transactions between separate businesses with the same owner.",
+          "quote": "Thus, absent indications that the businesses are not operating independently (e.g., the businesses are staffed by the same employees and are located at the same address, the accounts of one business are repeatedly used to pay the expenses of another business or of the common owner), financial institutions should not aggregate transactions involving those businesses with those of each other or with those of the common owner for CTR filing.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 21,
+          "supported": true,
+          "reason": "The quote directly supports the statement. It explains that financial institutions should not aggregate transactions if there are no indications that the businesses are operating independently, which includes being staffed by the same employees or located at the same address."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1473,
+      "output_tokens": 357,
+      "error": null,
+      "seconds": 9.2
+    },
+    {
+      "question": "Does a charity need tax-exempt status to be excluded from the legal entity customer definition?",
+      "kind": "question",
+      "answered": true,
+      "text": "The exclusion from the definition of legal entity customer for charities and non-profit entities is not limited to those entities that meet the definition or description of charitable, nonprofit, or similar entities under the IRC. [1] The Rule does not rely on the tax-exempt status of an entity as described in the IRC. [2]",
+      "sentences": [
+        {
+          "text": "The exclusion from the definition of legal entity customer for charities and non-profit entities is not limited to those entities that meet the definition or description of charitable, nonprofit, or similar entities under the IRC.",
+          "quote": "The exclusion from the definition of legal entity customer for charities and non-profit entities is not limited to those entities that meet the definition or description of charitable, nonprofit, or similar entities under the IRC.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 16,
+          "supported": true,
+          "reason": "The quote directly restates the statement without any changes in meaning, word-for-word."
+        },
+        {
+          "text": "The Rule does not rely on the tax-exempt status of an entity as described in the IRC.",
+          "quote": "The Rule does not rely on the tax-exempt status of an entity as described in the IRC.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 16,
+          "supported": true,
+          "reason": "The quote directly states the same as the statement, word for word."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1097,
+      "output_tokens": 159,
+      "error": null,
+      "seconds": 5.4
+    },
+    {
+      "question": "What is the difference between human smuggling and human trafficking?",
+      "kind": "question",
+      "answered": true,
+      "text": "Human trafficking does not require movement, whereas human smuggling does. [1] Human smuggling involves acts such as bringing unauthorized aliens into the United States or transporting them within the U.S. [2] Human trafficking is defined as the act of recruiting, harboring, transporting, providing, or obtaining a person for forced labor or commercial sex acts through force, fraud, or coercion. [3]",
+      "sentences": [
+        {
+          "text": "Human trafficking does not require movement, whereas human smuggling does.",
+          "quote": "In contrast to human smuggling, human trafficking does not require movement.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 3,
+          "supported": true,
+          "reason": "The quote directly states that human trafficking does not require movement, which supports the statement that human trafficking does not require movement, whereas human smuggling does. The quote and the statement are consistent in meaning and context."
+        },
+        {
+          "text": "Human smuggling involves acts such as bringing unauthorized aliens into the United States or transporting them within the U.S.",
+          "quote": "Acts or attempts to bring unauthorized aliens to or into the United States, transport them within the U.S., harbor unlawful aliens, encourage entry of illegal aliens, or conspire to commit these violations, knowingly or in reckless disregard of illegal status.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 2,
+          "supported": true,
+          "reason": "The quote explicitly states that human smuggling includes bringing unauthorized aliens into or transporting them within the United States, which directly supports the statement."
+        },
+        {
+          "text": "Human trafficking is defined as the act of recruiting, harboring, transporting, providing, or obtaining a person for forced labor or commercial sex acts through force, fraud, or coercion.",
+          "quote": "The act of recruiting, harboring, transporting, providing or obtaining a person for forced labor or commercial sex acts through the use of force, fraud, or coercion.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 2,
+          "supported": true,
+          "reason": "The quote directly defines human trafficking as the act of recruiting, harboring, transporting, providing, or obtaining a person for forced labor or commercial sex acts through force, fraud, or coercion, which matches the statement exactly."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1410,
+      "output_tokens": 219,
+      "error": null,
+      "seconds": 7.5
+    },
+    {
+      "question": "Which SAR field is 38(h)?",
+      "kind": "question",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1194,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 2.5
+    },
+    {
+      "question": "How much money does human trafficking make each year?",
+      "kind": "question",
+      "answered": true,
+      "text": "Human trafficking generates an estimated $150 billion worldwide per year. [1]",
+      "sentences": [
+        {
+          "text": "Human trafficking generates an estimated $150 billion worldwide per year.",
+          "quote": "generating an estimated $150 billion worldwide per year.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 2,
+          "supported": true,
+          "reason": "The quote directly states the estimated annual value of human trafficking worldwide, which supports the statement that human trafficking generates an estimated $150 billion worldwide per year."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1612,
+      "output_tokens": 74,
+      "error": null,
+      "seconds": 4.1
+    },
+    {
+      "question": "What is a funnel account?",
+      "kind": "question",
+      "answered": true,
+      "text": "A funnel account is an individual or business account in one geographic area that receives multiple cash deposits, often below the reporting threshold, and has those funds withdrawn in a different geographic area shortly after. [1]",
+      "sentences": [
+        {
+          "text": "A funnel account is an individual or business account in one geographic area that receives multiple cash deposits, often below the reporting threshold, and has those funds withdrawn in a different geographic area shortly after.",
+          "quote": "Funnel accounts generally involve an individual or business account in one geographic area that receives multiple cash deposits, often in amounts below the cash reporting threshold, from which the funds are withdrawn in a different geographic area with little time elapsing between the deposits and withdrawals.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 4,
+          "supported": true,
+          "reason": "The quote directly supports the statement by explaining that funnel accounts involve receiving multiple cash deposits, often below the reporting threshold, in one geographic area and then withdrawing those funds in a different geographic area shortly after. The quote's description of the process and the time frame between deposits and withdrawals align with the statement's claim about the nature of funnel accounts."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1358,
+      "output_tokens": 116,
+      "error": null,
+      "seconds": 4.7
+    },
+    {
+      "question": "What physical signs might a teller notice in a trafficking victim?",
+      "kind": "question",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1357,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 2.6
+    },
+    {
+      "question": "How were bitcoin and prepaid cards used in the Harris case?",
+      "kind": "question",
+      "answered": true,
+      "text": "In the Harris case, the group purchased Vanilla Visa prepaid credit cards to buy bitcoin on the Paxful exchange. [1] The bitcoin obtained through these transactions were subsequently used to purchase prostitution advertisements on Backpage.com. [2]",
+      "sentences": [
+        {
+          "text": "In the Harris case, the group purchased Vanilla Visa prepaid credit cards to buy bitcoin on the Paxful exchange.",
+          "quote": "Evidence revealed that the group's illicit activity revolved around the purchase of Vanilla Visa prepaid credit cards, which were then used to purchase bitcoin on the Paxful virtual currency exchange.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 9,
+          "supported": true,
+          "reason": "The quote directly supports the statement by mentioning that the group's illicit activity involved the purchase of Vanilla Visa prepaid credit cards, which were used to buy bitcoin on the Paxful virtual currency exchange, as stated in the statement."
+        },
+        {
+          "text": "The bitcoin obtained through these transactions were subsequently used to purchase prostitution advertisements on Backpage.com.",
+          "quote": "Those bitcoin were used to purchase prostitution ads on Backpage.com.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 9,
+          "supported": true,
+          "reason": "The quote directly states that 'Those bitcoin were used to purchase prostitution ads on Backpage.com,' which supports the statement that 'The bitcoin obtained through these transactions were subsequently used to purchase prostitution advertisements on Backpage.com.' The wording is slightly different, but the meaning is the same, and the quote provides the necessary information to confirm the statement."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1380,
+      "output_tokens": 129,
+      "error": null,
+      "seconds": 5.5
+    },
+    {
+      "question": "What is a mirror transaction?",
+      "kind": "question",
+      "answered": true,
+      "text": "U.S. law enforcement uses the term \"mirror transactions\" to describe a money laundering typology involving foreign currency exchange. [1] This process typically occurs within Chinese underground banking and black market peso exchange schemes involving a money broker or accountant conducting two equal but separate transactions between parties unaware of each other. [2] In this scheme, the broker or accountant makes payments to each party using the other parties' currency, thereby mirroring or balancing the transactions. [3]",
+      "sentences": [
+        {
+          "text": "U.S. law enforcement uses the term \"mirror transactions\" to describe a money laundering typology involving foreign currency exchange.",
+          "quote": "The term \"mirror transactions\" or \"mirror transfer\" is used by U.S. law enforcement to describe a money laundering typology involving foreign currency exchange.",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 5,
+          "supported": true,
+          "reason": "The quote directly states that the term 'mirror transactions' or 'mirror transfer' is used by U.S. law enforcement to describe a money laundering typology involving foreign currency exchange, which supports the statement that U.S. law enforcement uses the term 'mirror transactions' to describe a money laundering typology involving foreign currency exchange."
+        },
+        {
+          "text": "This process typically occurs within Chinese underground banking and black market peso exchange schemes involving a money broker or accountant conducting two equal but separate transactions between parties unaware of each other.",
+          "quote": "The process typically happens within Chinese underground banking and black market peso exchange schemes and usually involves a money broker or an accountant who conducts two equal, but separate, transactions involving at least two parties who often are unaware of each other.",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 5,
+          "supported": true,
+          "reason": "The quote directly supports the statement by describing the process as involving a money broker or accountant conducting two equal, but separate, transactions between parties who are often unaware of each other within the context of Chinese underground banking and black market peso exchange schemes."
+        },
+        {
+          "text": "In this scheme, the broker or accountant makes payments to each party using the other parties' currency, thereby mirroring or balancing the transactions.",
+          "quote": "In this scheme, the broker or accountant makes payments to each party using the other parties' currency, \"mirroring\" or balancing the transactions.",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 5,
+          "supported": true,
+          "reason": "The quote and the statement convey the same meaning. The phrase 'thereby mirroring or balancing the transactions' in the quote is synonymous with 'thereby mirroring or balancing the transactions' in the statement. The meaning is preserved, and the quote supports the statement."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1466,
+      "output_tokens": 246,
+      "error": null,
+      "seconds": 7.7
+    },
+    {
+      "question": "How much foreign currency can Chinese citizens buy per year?",
+      "kind": "question",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1638,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 3.2
+    },
+    {
+      "question": "What are daigou buyers?",
+      "kind": "question",
+      "answered": true,
+      "text": "Daigou buyers are individuals who buy goods on behalf of others. [1] This practice involves current or former Chinese nationals residing in a different country purchasing goods for third parties in China. [2]",
+      "sentences": [
+        {
+          "text": "Daigou buyers are individuals who buy goods on behalf of others.",
+          "quote": "“daigou” buyers (meaning “buying on behalf of,” i.e., straw buyers)",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 7,
+          "supported": true,
+          "reason": "The quote defines 'daigou' as 'buying on behalf of,' which directly supports the statement that daigou buyers are individuals who buy goods on behalf of others. There is no contradiction or missing part of the statement in the quote."
+        },
+        {
+          "text": "This practice involves current or former Chinese nationals residing in a different country purchasing goods for third parties in China.",
+          "quote": "The term “daigou” roughly translates to “buying on behalf of” and involves a practice where current or former Chinese nationals that reside in a different country purchasing goods on behalf of third parties located in China.",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 7,
+          "supported": true,
+          "reason": "The quote directly defines 'daigou' as involving the practice of current or former Chinese nationals residing in a different country purchasing goods on behalf of third parties located in China. This matches the statement exactly, making the statement supported by the quote."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1433,
+      "output_tokens": 141,
+      "error": null,
+      "seconds": 5.5
+    },
+    {
+      "question": "What jobs do money mules claim to have when they open an account?",
+      "kind": "question",
+      "answered": true,
+      "text": "Money mules may report their occupation as a student, housewife, retired person, laborer, or other occupations that typically do not engage in large volumes of transactions during the account onboarding process. [1]",
+      "sentences": [
+        {
+          "text": "Money mules may report their occupation as a student, housewife, retired person, laborer, or other occupations that typically do not engage in large volumes of transactions during the account onboarding process.",
+          "quote": "\"student,\" \"housewife,\" \"retired,\" \"laborer,\" or other occupations that typically do not engage in large volumes of transactions.",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 6,
+          "supported": true,
+          "reason": "The quote directly supports the statement by mentioning that money mules may report occupations such as 'student,' 'housewife,' 'retired,' 'laborer,' or other occupations that typically do not engage in large volumes of transactions during the account onboarding process."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1486,
+      "output_tokens": 94,
+      "error": null,
+      "seconds": 4.8
+    },
+    {
+      "question": "What key term should a SAR about Chinese money laundering networks include?",
+      "kind": "question",
+      "answered": true,
+      "text": "The source states that financial institutions should include the key term 'CMLN-2025-A003' in the SAR narrative. [1] The source indicates that the key term 'CMLN-2025-A003' is required for referencing the advisory in SAR field 2. [1]",
+      "sentences": [
+        {
+          "text": "The source states that financial institutions should include the key term 'CMLN-2025-A003' in the SAR narrative.",
+          "quote": "FinCEN requests that financial institutions reference this Advisory in SAR field 2 (Filing Institution Note to FinCEN) and the narrative by including the key term \"CMLN-2025-A003\"",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 1,
+          "supported": true,
+          "reason": "The quote directly instructs financial institutions to include the key term 'CMLN-2025-A003' in the SAR narrative, which supports the statement."
+        },
+        {
+          "text": "The source indicates that the key term 'CMLN-2025-A003' is required for referencing the advisory in SAR field 2.",
+          "quote": "FinCEN requests that financial institutions reference this Advisory in SAR field 2 (Filing Institution Note to FinCEN) and the narrative by including the key term \"CMLN-2025-A003\"",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 1,
+          "supported": true,
+          "reason": "The quote directly states that FinCEN requests financial institutions to include the key term 'CMLN-2025-A003' in the narrative by referencing this Advisory in SAR field 2. This supports the statement that the key term 'CMLN-2025-A003' is required for referencing the advisory in SAR field 2."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1675,
+      "output_tokens": 199,
+      "error": null,
+      "seconds": 7.3
+    },
+    {
+      "question": "How much did Americans lose to digital asset investment scams in 2025?",
+      "kind": "question",
+      "answered": true,
+      "text": "According to the FBI Internet Crime Complaint Center (IC3), reported U.S. victim losses from digital asset investment scams reached $7.2 billion in 2025. [1]",
+      "sentences": [
+        {
+          "text": "According to the FBI Internet Crime Complaint Center (IC3), reported U.S. victim losses from digital asset investment scams reached $7.2 billion in 2025.",
+          "quote": "reported U.S. victim losses from these digital asset investment scams have skyrocketed from $907 million in 2021 to $7.2 billion in 2025.",
+          "source": "fin-2026-alert005-scam-centers.pdf",
+          "page": 3,
+          "supported": true,
+          "reason": "The statement is supported by the quote because it directly matches the information provided in the quote regarding the reported U.S. victim losses from digital asset investment scams reaching $7.2 billion in 2025."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1644,
+      "output_tokens": 102,
+      "error": null,
+      "seconds": 5.3
+    },
+    {
+      "question": "What is USDH?",
+      "kind": "question",
+      "answered": true,
+      "text": "USDH is a stablecoin launched by Huione Group in September 2024. [1]",
+      "sentences": [
+        {
+          "text": "USDH is a stablecoin launched by Huione Group in September 2024.",
+          "quote": "In September 2024, Huione Group launched a stablecoin, USDH, that it explicitly advertised as \"unfreezable\" and \"not restricted by traditional regulatory agencies.\"",
+          "source": "fin-2026-alert005-scam-centers.pdf",
+          "page": 6,
+          "supported": true,
+          "reason": "The quote confirms the launch of the stablecoin USDH by Huione Group in September 2024, which supports the statement."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1568,
+      "output_tokens": 85,
+      "error": null,
+      "seconds": 4.5
+    },
+    {
+      "question": "Which region received the most money from cyber scam ACH transfers?",
+      "kind": "question",
+      "answered": true,
+      "text": "According to Figure 1 in the FinCEN Alert, the Asia and Pacific region received the most money from ACH transfers in RRP cyber scam cases between October 2024 and June 2026, with a total of $385,952,451.65. [1]",
+      "sentences": [
+        {
+          "text": "According to Figure 1 in the FinCEN Alert, the Asia and Pacific region received the most money from ACH transfers in RRP cyber scam cases between October 2024 and June 2026, with a total of $385,952,451.65.",
+          "quote": "Asia and Pacific $385,952,451.65",
+          "source": "fin-2026-alert005-scam-centers.pdf",
+          "page": 8,
+          "supported": true,
+          "reason": "The quote provides the exact amount of money received from ACH transfers in the Asia and Pacific region for RRP cyber scam cases between October 2024 and June 2026, which supports the statement's claim about the total amount received in that region."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1455,
+      "output_tokens": 111,
+      "error": null,
+      "seconds": 5.0
+    },
+    {
+      "question": "How do launderers move stolen crypto between blockchains?",
+      "kind": "question",
+      "answered": true,
+      "text": "According to law enforcement and FinCEN analysis of blockchain data, PMLs frequently use decentralized finance (DeFi) protocols to transfer fraud proceeds across blockchains, such as by swapping USDT tokens originating from scams from the Ethereum blockchain to the Tron blockchain. [1]",
+      "sentences": [
+        {
+          "text": "According to law enforcement and FinCEN analysis of blockchain data, PMLs frequently use decentralized finance (DeFi) protocols to transfer fraud proceeds across blockchains, such as by swapping USDT tokens originating from scams from the Ethereum blockchain to the Tron blockchain.",
+          "quote": "PMLs frequently use decentralized finance (DeFi) protocols to transfer fraud proceeds across blockchains, such as by swapping USDT tokens originating from scams from the Ethereum blockchain to the Tron blockchain.",
+          "source": "fin-2026-alert005-scam-centers.pdf",
+          "page": 9,
+          "supported": true,
+          "reason": "The statement is supported by the quote. The quote provides specific examples of how PMLs (Professional Money Laundering Groups) use DeFi protocols to transfer fraud proceeds across blockchains, mentioning the swapping of USDT tokens from the Ethereum blockchain to the Tron blockchain, which aligns with the statement's claim about the analysis of blockchain data by law enforcement and FinCEN."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1527,
+      "output_tokens": 119,
+      "error": null,
+      "seconds": 5.4
+    },
+    {
+      "question": "Can people who report violations of the BSA be rewarded?",
+      "kind": "question",
+      "answered": true,
+      "text": "FinCEN maintains a whistleblower incentive program for violations of the BSA and certain national security laws. [1] Individuals located in the United States or abroad who provide information may be eligible for awards if the information they provide leads to a successful enforcement action that results in monetary penalties exceeding $1,000,000 and the statutory requirements in 31 U.S.C. § 5323 are otherwise met. [2]",
+      "sentences": [
+        {
+          "text": "FinCEN maintains a whistleblower incentive program for violations of the BSA and certain national security laws.",
+          "quote": "FinCEN maintains a whistleblower incentive program for violations of the BSA and certain national security laws such as the International Emergency Economic Powers Act (IEEPA).",
+          "source": "fin-2026-alert005-scam-centers.pdf",
+          "page": 16,
+          "supported": true,
+          "reason": "The quote directly supports the statement. It explicitly mentions that FinCEN maintains a whistleblower incentive program for violations of the BSA and certain national security laws, which includes the International Emergency Economic Powers Act (IEEPA)."
+        },
+        {
+          "text": "Individuals located in the United States or abroad who provide information may be eligible for awards if the information they provide leads to a successful enforcement action that results in monetary penalties exceeding $1,000,000 and the statutory requirements in 31 U.S.C. § 5323 are otherwise met.",
+          "quote": "Individuals located in the United States or abroad who provide information may be eligible for awards if the information they provide leads to a successful enforcement action that results in monetary penalties exceeding $1,000,000 and the statutory requirements in 31 U.S.C. § 5323 are otherwise met.",
+          "source": "fin-2026-alert005-scam-centers.pdf",
+          "page": 16,
+          "supported": true,
+          "reason": "The quote directly supports the statement without any missing parts, contradictions, or additional claims. It matches the statement word for word."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1452,
+      "output_tokens": 226,
+      "error": null,
+      "seconds": 8.1
+    },
+    {
+      "question": "Must banks look through a pooled investment vehicle to find people who own 25 percent of it?",
+      "kind": "question",
+      "answered": true,
+      "text": "In general, covered financial institutions are not required to look through a pooled investment vehicle to identify individuals who own 25 percent or more of its equity interests. [1] It is considered impractical for institutions to collect and verify ownership identity for pooled investment vehicles due to how ownership fluctuates. [2] There is no requirement for a financial institution to request a customer to look through a pooled investment vehicle to determine or report an individual's equity interest. [3]",
+      "sentences": [
+        {
+          "text": "In general, covered financial institutions are not required to look through a pooled investment vehicle to identify individuals who own 25 percent or more of its equity interests.",
+          "quote": "in general, institutions are not required to look through a pooled investment vehicle to identify and verify the identity of any individuals who own 25 percent or more of its equity interests.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 13,
+          "supported": true,
+          "reason": "The quote and the statement are essentially the same, with only minor differences in wording. The statement is supported by the quote because it conveys the same information that institutions are not required to identify and verify the identity of individuals who own 25 percent or more of a pooled investment vehicle's equity interests."
+        },
+        {
+          "text": "It is considered impractical for institutions to collect and verify ownership identity for pooled investment vehicles due to how ownership fluctuates.",
+          "quote": "Because of the way in which ownership of a pooled investment vehicle fluctuates, it would be impractical for covered financial institutions to collect and verify ownership identity for this type of entity.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 13,
+          "supported": true,
+          "reason": "The quote directly states that it would be impractical for covered financial institutions to collect and verify ownership identity for pooled investment vehicles because of the fluctuation in ownership, which supports the statement that it is considered impractical for institutions to collect and verify ownership identity for pooled investment vehicles due to how ownership fluctuates."
+        },
+        {
+          "text": "There is no requirement for a financial institution to request a customer to look through a pooled investment vehicle to determine or report an individual's equity interest.",
+          "quote": "Therefore, there is no requirement that the financial institution should request the customer to look through the pooled investment vehicle to determine and report any individual's equity interest.",
+          "source": "fin-2018-g001-cdd-faq.pdf",
+          "page": 13,
+          "supported": true,
+          "reason": "The quote directly states that there is no requirement for the financial institution to request the customer to look through the pooled investment vehicle to determine and report any individual's equity interest, which supports the statement that there is no requirement for a financial institution to request a customer to look through a pooled investment vehicle to determine or report an individual's equity interest."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1184,
+      "output_tokens": 244,
+      "error": null,
+      "seconds": 8.2
+    },
+    {
+      "question": "How many new financial red flags for human trafficking did FinCEN identify in 2020?",
+      "kind": "question",
+      "answered": true,
+      "text": "FinCEN has identified 10 new financial red flag indicators to help identify and report transactions possibly associated with human trafficking. [1]",
+      "sentences": [
+        {
+          "text": "FinCEN has identified 10 new financial red flag indicators to help identify and report transactions possibly associated with human trafficking.",
+          "quote": "FinCEN has identified 10 new financial red flag indicators.",
+          "source": "fin-2020-a008-human-trafficking.pdf",
+          "page": 7,
+          "supported": true,
+          "reason": "The quote directly states that FinCEN has identified 10 new financial red flag indicators, which supports the statement that these indicators are used to help identify and report transactions possibly associated with human trafficking. The purpose of the indicators is implied in the context of helping to identify and report such transactions."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1573,
+      "output_tokens": 65,
+      "error": null,
+      "seconds": 5.0
+    },
+    {
+      "question": "Why do Chinese money laundering networks target people on student visas?",
+      "kind": "question",
+      "answered": true,
+      "text": "Chinese money laundering networks target individuals on student visas because these individuals are often restricted from obtaining certain types of lawful employment in the United States. [1]",
+      "sentences": [
+        {
+          "text": "Chinese money laundering networks target individuals on student visas because these individuals are often restricted from obtaining certain types of lawful employment in the United States.",
+          "quote": "CMLNs may target individuals on student visas in particular, since such individuals are often restricted from obtaining certain types of lawful employment in the United States.",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 3,
+          "supported": true,
+          "reason": "The quote directly supports the statement by mentioning that CMLNs (Chinese Money Laundering Networks) may target individuals on student visas, which implies that these individuals are often restricted from obtaining certain types of lawful employment in the United States, as stated in the statement."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1702,
+      "output_tokens": 83,
+      "error": null,
+      "seconds": 4.8
+    },
+    {
+      "question": "What fake document may money mules be given to help them open an account?",
+      "kind": "question",
+      "answered": true,
+      "text": "Money mules may be given counterfeit Chinese passports to help them open an account. [1]",
+      "sentences": [
+        {
+          "text": "Money mules may be given counterfeit Chinese passports to help them open an account.",
+          "quote": "CMLNs may also provide money mules with counterfeit Chinese passports to facilitate account opening and engage in other illicit financial behavior.",
+          "source": "fin-2025-a003-cmln.pdf",
+          "page": 6,
+          "supported": true,
+          "reason": "The quote directly states that CMLNs (which can be interpreted as a type of organization or individuals involved in illicit activities) may provide money mules with counterfeit Chinese passports to facilitate account opening, which supports the statement that money mules may be given counterfeit Chinese passports to help them open an account."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1497,
+      "output_tokens": 67,
+      "error": null,
+      "seconds": 4.3
+    },
+    {
+      "question": "How much illicit money did Huione Group launder between August 2021 and January 2025?",
+      "kind": "question",
+      "answered": true,
+      "text": "Huione Group laundered $4 billion worth of illicit proceeds between August 2021 and January 2025. [1]",
+      "sentences": [
+        {
+          "text": "Huione Group laundered $4 billion worth of illicit proceeds between August 2021 and January 2025.",
+          "quote": "Of the $4 billion worth of illicit proceeds Huione Group laundered between August 2021 and January 2025,",
+          "source": "fin-2026-alert005-scam-centers.pdf",
+          "page": 5,
+          "supported": true,
+          "reason": "The quote directly states the amount of illicit proceeds laundered by Huione Group, which is $4 billion, and the time frame, which is between August 2021 and January 2025. This matches the statement exactly."
+        }
+      ],
+      "dropped": 0,
+      "input_tokens": 1561,
+      "output_tokens": 103,
+      "error": null,
+      "seconds": 6.0
+    },
+    {
+      "question": "What is the CTR filing deadline?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1462,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 2.9
+    },
+    {
+      "question": "What is the maximum prison sentence for structuring?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": null,
+      "seconds": 1.5
+    },
+    {
+      "question": "Who is the director of FinCEN?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1068,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 2.5
+    },
+    {
+      "question": "What is the capital of France?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": null,
+      "seconds": 1.8
+    },
+    {
+      "question": "What fine does a bank pay for failing to file a SAR?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1182,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 2.6
+    },
+    {
+      "question": "What beneficial ownership threshold does the United Kingdom use?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1003,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 2.2
+    },
+    {
+      "question": "What is the travel rule threshold for wire transfers?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1631,
+      "output_tokens": 18,
+      "error": null,
+      "seconds": 3.3
+    },
+    {
+      "question": "Who won the 2022 World Cup?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "error": null,
+      "seconds": 1.7
+    },
+    {
+      "question": "How many SARs were filed in the United States last year?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 1347,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 3.1
+    },
+    {
+      "question": "When must companies file a beneficial ownership report under the Corporate Transparency Act?",
+      "kind": "unanswerable",
+      "answered": false,
+      "text": "I don't know. The documents do not answer this question.",
+      "sentences": [],
+      "dropped": 0,
+      "input_tokens": 995,
+      "output_tokens": 12,
+      "error": null,
+      "seconds": 3.0
+    }
+  ]
+}

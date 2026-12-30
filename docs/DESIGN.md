@@ -56,6 +56,8 @@ Bedrock's rerank models are not listed for Mumbai. The `global.` profile can pro
 - **API errors are short.** Details such as host names go to the API log only.
 - **Bedrock uses JSON schema output, no temperature and low effort.** The answer model rejects a custom
   temperature and thinks by default, and thinking is billed as output.
+- **The judge is measured too.** It agreed with 29 of 30 test pairs but missed most real problems, so its score
+  is reported next to a full review and read as an upper limit.
 - **Tests and CI use fake models** and never call AWS.
 
 ## Milestones

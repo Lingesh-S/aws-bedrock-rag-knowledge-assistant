@@ -2,7 +2,7 @@
 
 Question answering over documents with page citations, on AWS Bedrock or free local models.
 
-**Status: in progress.** The app works end to end on local models. Evaluation, Docker and CI are not built yet.
+**Status: in progress.** The app works end to end on local models. Docker and CI are not built yet.
 
 | Milestone | State |
 |---|---|
@@ -10,8 +10,8 @@ Question answering over documents with page citations, on AWS Bedrock or free lo
 | 2. Hybrid search and reranking | Done |
 | 3. Cited answers and "I don't know" | Done |
 | 4. FastAPI and Streamlit | Done |
-| 5. Evaluation | Next |
-| 6. Docker and CI | Planned |
+| 5. Evaluation | Done |
+| 6. Docker and CI | Next |
 
 ## Run it
 
@@ -76,21 +76,21 @@ Scanned PDFs need OCR first. They are reported, not silently skipped.
 Measured on the four sample documents with local models, on a laptop CPU. A hit means a page that contains
 the answer was found.
 
-| Mode | 25 questions: Hit@1 | Hit@5 | 7 reference lookups: Hit@1 | Hit@5 | Median time |
+| Mode | 30 questions: Hit@1 | Hit@5 | 7 reference lookups: Hit@1 | Hit@5 | Median time |
 |---|---|---|---|---|---|
-| Vector | 68% | 100% | 14% | 29% | about 20 ms |
-| Keyword | 68% | 92% | 100% | 100% | under 1 ms |
-| Hybrid | 68% | 96% | 43% | 71% | about 10 ms |
-| Hybrid, reranked | **84%** | **100%** | **86%** | **100%** | about 900 ms |
+| Vector | 73% | 100% | 14% | 29% | about 30 ms |
+| Keyword | 73% | 93% | 100% | 100% | under 1 ms |
+| Hybrid | 73% | 97% | 43% | 71% | about 20 ms |
+| Hybrid, reranked | **87%** | **100%** | **86%** | **100%** | about 1 s |
 
 - Reranking puts the right page first more often. It is also nearly all of the search time.
 - Keyword search does not help on ordinary questions here. It is needed for references such as
   `31 CFR 1020.220`, which vector search mostly misses.
 - The lookups were added after a first look showed vector search failing on references, so they test that
-  weakness on purpose. Both sets are small: one question is 4% of the first and 14% of the second.
+  weakness on purpose. Both sets are small: one question is 3% of the first and 14% of the second.
 
 Reproduce with `uv run python -m evaluation.compare_retrieval`. Full output:
-[evaluation/retrieval_results.md](evaluation/retrieval_results.md).
+[evaluation/results/retrieval.md](evaluation/results/retrieval.md).
 
 ## How answers work
 
@@ -103,11 +103,37 @@ Reproduce with `uv run python -m evaluation.compare_retrieval`. Full output:
 Each claim is checked as soon as the model finishes writing it, so the page can show sentences early without
 ever showing one that is later withdrawn.
 
-This proves that the cited text exists. It does not prove that the sentence reads the quote correctly,
-which the evaluation milestone will measure.
+Finding the quote proves that the cited text exists. It does not prove that the sentence reads it correctly,
+so that is measured below.
 
-First check with the local model `qwen3.5:4b`: of 25 answerable questions it answered 22, all citing a right
-page, and wrongly refused 3. It refused all 8 unanswerable questions. This is a small sample.
+## Results
+
+Local model `qwen3.5:4b`, 30 answerable and 10 unanswerable questions:
+
+| Measure | Result | 95% interval |
+|---|---|---|
+| Answerable questions with the right facts | 27 of 30 (90%) | 74% to 97% |
+| Answers citing a right page | 27 of 27 (100%) | 88% to 100% |
+| Unanswerable questions that got "I don't know" | 10 of 10 (100%) | 72% to 100% |
+| Sentences supported by their quote, model judge | 45 of 47 (96%) | 86% to 99% |
+| Sentences supported by their quote, full review | 41 of 47 (87%) | 75% to 94% |
+
+- All three misses are refusals. The right page had been found, but the model said it could not answer.
+- The model judge is too generous: it caught 1 of the 6 sentences that the review rejected. Five of the six are
+  true but quote too little, and one turns "requests" into "required". See
+  [evaluation/results/review.md](evaluation/results/review.md).
+- The sets are small, which is why the intervals are wide. The prompt was not tuned on these questions.
+
+Reproduce with `answers`, then `judge`, then `report`:
+
+```bash
+uv run python -m evaluation.evaluate answers
+uv run python -m evaluation.evaluate judge
+uv run python -m evaluation.evaluate report
+```
+
+The judge needs `ollama pull phi4-mini`. How each measure works is in
+[docs/plans/milestone-5-evaluation.md](docs/plans/milestone-5-evaluation.md).
 
 ## Using AWS Bedrock
 
