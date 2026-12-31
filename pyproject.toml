@@ -1,0 +1,51 @@
+[project]
+name = "rag-assistant"
+version = "0.1.0"
+description = "Question answering over documents with page citations, on AWS Bedrock or local models"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+dependencies = [
+    "bm25s>=0.3.17,<0.4",
+    "chromadb>=1.5.9,<2",
+    "fastapi>=0.168.4,<0.169",
+    "fastembed>=0.10,<0.11",
+    "httpx>=0.28,<1",
+    "langchain-aws>=1.10.4,<2",
+    "langchain-chroma>=1.2,<2",
+    "langchain-core>=1.9.6,<2",
+    "langchain-ollama>=1.2,<2",
+    "langchain-text-splitters>=1.2,<2",
+    "pydantic-settings>=2.16,<3",
+    "pypdf>=7.4.2,<8",
+    "pystemmer>=3,<4",
+    "streamlit>=1.69,<2",
+    "uvicorn>=0.58,<0.59",
+]
+
+[project.scripts]
+rag-ingest = "rag_assistant.ingestion.cli:main"
+rag-api = "rag_assistant.api.server:main"
+rag-ask = "rag_assistant.generation.cli:main"
+rag-search = "rag_assistant.retrieval.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=9.2,<10", "ruff>=0.17.8,<0.18"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rag_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
